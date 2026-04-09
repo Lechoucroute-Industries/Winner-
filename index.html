@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Blaze Slots - Gamplo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://gamplo.com/sdk/gamplo.js"></script>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <div id="game-container">
+        <div class="header-bar">
+            <div id="player-tag">
+                <span id="p-name">GUEST</span>
+            </div>
+            <div id="balance-card">
+                <div id="balance-display">0.00</div>
+            </div>
+        </div>
+
+        <div class="slot-machine" id="machine-body">
+            <div class="crown-title"></div>
+
+            <div class="reels-viewbox">
+                <div class="reel-inner" id="main-screen">
+                    <div class="screen-overlay"></div>
+                    
+                    <div id="loss-dots-container"></div>
+
+                    <div class="screen-feedback">
+                        <div id="status-text">READY</div>
+                        <div id="payout-counter" class="win-count"></div>
+                    </div>
+                    
+                    <div class="payline-bar"></div>
+                </div>
+            </div>
+
+            <div class="bet-row">
+                <div class="bet-info">BET: $<span id="current-bet-display">5.00</span></div>
+                <div id="save-indicator"></div>
+            </div>
+
+            <div class="controls-grid">
+                <div class="bet-btn-group">
+                    <button class="bet-ctrl" data-action="add" data-val="5">+5</button>
+                    <button class="bet-ctrl" data-action="add" data-val="25">+25</button>
+                    <button class="bet-ctrl" data-action="add" data-val="100">+100</button>
+                    <button class="bet-ctrl" data-action="remove" data-val="5">-5</button>
+                    <button class="bet-ctrl" data-action="remove" data-val="25">-25</button>
+                    <button class="bet-ctrl" data-action="remove" data-val="100">-100</button>
+                </div>
+
+                <button id="spin-btn">
+                    <span class="btn-label">SPIN</span>
+                    <span class="btn-sub"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

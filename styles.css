@@ -1,0 +1,141 @@
+:root {
+    --bg:          #030309;
+    --machine-bg:  #0D0D1A;
+    --machine-edge:#18182E;
+    --gold:        #F0B429;
+    --cyan:        #18E8FF;
+    --magenta:     #FF1D6B;
+    --reel-bg:     #050510;
+    --text-hi:     #F0EDE8;
+    --text-mid:    #60608A;
+    --text-dim:    #28284A;
+    --reel-h:      300px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    background-image: radial-gradient(ellipse 80% 60% at 50% 30%, #100028 0%, #030309 65%);
+    color: var(--text-hi);
+    font-family: 'Barlow Condensed', sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; overflow: hidden;
+}
+
+.bg-grid {
+    position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(24,232,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(24,232,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+}
+
+#game-container { position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 10px; }
+
+.header-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 18px; margin-bottom: 8px;
+    background: rgba(13,13,26,0.92); border: 1px solid var(--text-dim);
+    border-radius: 14px;
+}
+
+#balance-display { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); }
+
+.slot-machine { background: var(--machine-bg); border-radius: 22px; border: 1px solid var(--machine-edge); box-shadow: 0 24px 70px rgba(0,0,0,0.9); overflow: hidden; }
+.crown-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 6px; color: var(--gold); text-align: center; padding: 10px; }
+
+.reels-viewbox { display: flex; padding: 12px; background: #000; justify-content: center; }
+.reel-inner { 
+    position: relative; border-radius: 4px; overflow: hidden; height: var(--reel-h); 
+    background: var(--reel-bg); border: 2px solid #1a1a2e; width: 100%; 
+}
+
+.screen-overlay {
+    position: absolute; inset: 0; z-index: 20; pointer-events: none;
+    background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                      linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+    background-size: 100% 3px, 3px 100%;
+}
+
+.screen-feedback {
+    position: absolute; inset: 0; z-index: 15;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none;
+}
+
+#status-text { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: #fff; text-align: center; line-height: 1; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+.is-rolling #status-text {
+    animation: simple-hue 0.5s linear infinite;
+}
+
+/* ─── WINNER SCREEN ─── */
+.is-winner #main-screen {
+    background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fcf6ba 75%, #bf953f 100%);
+    background-size: 200% 100%;
+    animation: gold-slide 2s linear infinite;
+}
+
+.is-winner #status-text {
+    background: linear-gradient(to left, #4a0000 0%, #ff0000 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ─── LOSS SCREEN ─── */
+.is-loss #main-screen { background: #000 !important; }
+
+#loss-dots-container { position: absolute; inset: 0; z-index: 5; display: none; overflow: hidden; }
+.is-loss #loss-dots-container { display: block; }
+
+.loss-dot {
+    position: absolute; width: 3px; height: 3px; background: #ff0000;
+    border-radius: 50%; box-shadow: 0 0 6px #ff0000;
+    opacity: 0; animation: dot-blink linear infinite;
+}
+
+.is-loss #status-text {
+    display: block; width: 90%; font-size: 2.2rem;
+    background: linear-gradient(to right, #f00, #ff7f00, #ff0, #0f0, #00f, #4b0082, #8f00ff, #f00);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-scroll 3s linear infinite;
+}
+
+@keyframes rainbow-scroll { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+@keyframes dot-blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes gold-slide { from { background-position: 0% 0%; } to { background-position: 200% 0%; } }
+@keyframes simple-hue { 0% { filter: hue-rotate(0deg); color: #ff0000; } 100% { filter: hue-rotate(360deg); color: #ff0000; } }
+
+/* UI Controls */
+.bet-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: rgba(0,0,0,0.4); border-top: 1px solid var(--text-dim); }
+.bet-info { font-size: 0.75rem; color: var(--text-mid); font-weight: bold; }
+#current-bet-display { color: var(--cyan); }
+.controls-grid { padding: 12px 20px; background: var(--machine-bg); }
+.bet-btn-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
+
+.bet-ctrl {
+    padding: 8px 4px; background: transparent; border-radius: 6px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 1.5px;
+    cursor: pointer; transition: 0.12s ease; outline: none;
+}
+
+.bet-ctrl[data-action="add"] { border: 1px solid var(--cyan); color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+.bet-ctrl[data-action="add"]:active { background: rgba(24,232,255,0.18); color: #fff; }
+
+.bet-ctrl[data-action="remove"] { border: 1px solid var(--magenta); color: var(--magenta); text-shadow: 0 0 8px var(--magenta); }
+.bet-ctrl[data-action="remove"]:active { background: rgba(255,29,107,0.18); color: #fff; }
+
+#spin-btn {
+    width: 100%; padding: 14px; border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(180deg, #FF3380 0%, #99003D 100%);
+    box-shadow: 0 6px 0 #5C0026; transition: 0.1s;
+}
+#spin-btn.claim-mode { background: linear-gradient(180deg, #F0B429 0%, #8A6310 100%); box-shadow: 0 6px 0 #543D0A; }
+#spin-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #5C0026; }
+#spin-btn:disabled { opacity: 0.4; filter: grayscale(1); cursor: not-allowed; }
+.btn-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: #fff; display: block; }
+.btn-sub { font-size: 0.7rem; color: rgba(255,255,255,0.7); text-transform: uppercase; }
+.win-count { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: #fff; text-shadow: 0 0 10px #000; z-index: 21; }
